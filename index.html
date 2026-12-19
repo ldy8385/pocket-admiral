@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="theme-color" content="#12334f">
 		<title>Pocket Admiral</title>
 		<style>
 html, body, #canvas {
@@ -26,193 +27,480 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
+/* 로딩 화면: 아래는 게임 바다(WebGL), 위는 물살·함대·제목·로딩 막대 */
+#sea, #loader {
+	position: fixed;
 	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
 	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #12334f;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
 	width: 100%;
-	object-fit: contain;
+	height: 100%;
+	display: block;
+	transition: opacity 0.5s ease;
 }
 
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
+#sea {
+	z-index: 1;
+	background-color: #12334f;
 }
 
-#status-progress, #status-notice {
-	display: none;
+#loader {
+	z-index: 2;
 }
 
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+.done {
+	opacity: 0;
+	pointer-events: none;
 }
 
 #status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
+	display: none;
+	position: fixed;
+	z-index: 3;
+	left: 1.5rem;
+	right: 1.5rem;
+	top: 50%;
+	transform: translateY(-50%);
+	background-color: #0b2033;
+	border: 2px solid #ff9d7d;
+	color: #e8eef0;
+	font-family: sans-serif;
+	line-height: 1.5;
 	padding: 1rem;
 	text-align: center;
-	z-index: 1;
+	white-space: pre-line;
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>#status-progress{accent-color:#ffd166;height:10px;border-radius:0}#status-progress::-webkit-progress-bar{background:#10293d;border:2px solid #2c5470}#status-progress::-webkit-progress-value{background:#ffd166}#status-progress::-moz-progress-bar{background:#ffd166}</style>
+
 	</head>
 	<body>
 		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+			브라우저가 캔버스를 지원하지 않습니다.
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			자바스크립트를 켜야 게임을 할 수 있습니다.
 		</noscript>
 
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--false" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
+		<canvas id="sea"></canvas>
+		<canvas id="loader"></canvas>
+		<div id="status-notice"></div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14659944,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15048412,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+// 로딩 화면. 시작 화면(src/ui/start_page.gd, src/ui/title_fleet.gd)과 같은 바다, 같은 함대, 같은 제목을 같은 자리에 그린다.
+// 자리 값과 바다 색은 title.json(tools/dev/title_ships.gd 가 게임의 상수에서 옮겨 적는다), 글자는 loader.json(art/logo.py).
+// 게임의 시작 화면이 그려지면 window.paReady() 로 걷히고, 시작 화면은 window.paClock() 으로 바다의 시각을 이어받는다.
+const Loader = (function () {
+	const VIEW_W = 360;
+	const BAR = { margin: 24, from_bottom: 22, tall: 4, text_gap: 8 };
+	const INK = { track: '#0b2033', edge: '#2c5470', fill: '#ffd166', head: '#fff3c4' };
+	const T0 = performance.now();
+	const clock = () => (performance.now() - T0) / 1000;
+	window.paClock = clock;
 
-	let initializing = true;
-	let statusMode = '';
+	const seaCanvas = document.getElementById('sea');
+	const cv = document.getElementById('loader');
+	const ctx = cv.getContext('2d');
+	const notice = document.getElementById('status-notice');
+	const shineCanvas = document.createElement('canvas');
+	const shineCtx = shineCanvas.getContext('2d');
 
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
+	let cfg = null;
+	let words = null;
+	const img = {};
+	let gl = null;
+	let glp = null;
+	let W = 0, H = 0, dpr = 1, unit = 1, gx = 0, sizeY = 640;
+	let ships = [];
+	let wakes = [];
+	let left = 0;
+	let last = 0;
+	let got = 0, total = 0, shown = 0;
+	let started = false, done = false, failed = false;
 
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
+	const mod = (a, b) => ((a % b) + b) % b;
+	const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+	function picture(src) {
+		return new Promise((ok) => {
+			const i = new Image();
+			i.onload = () => ok(i);
+			i.onerror = () => ok(null);
+			i.src = src;
 		});
 	}
 
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
+	// 게임의 바다 셰이더(src/view/sea.gdshader)를 그대로 옮긴 것
+	const SEA_VERTEX = 'attribute vec2 at; void main() { gl_Position = vec4(at, 0.0, 1.0); }';
+	const SEA_FRAGMENT = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D waves;
+uniform vec3 colors[5];
+uniform float scroll;
+uniform float clock;
+uniform float foam;
+uniform vec2 view;
+uniform float dpr;
+uniform float unit;
+uniform float gx;
+void main() {
+	vec2 css = vec2(gl_FragCoord.x / dpr, view.y - gl_FragCoord.y / dpr);
+	vec2 spot = vec2((css.x - gx) / unit, css.y / unit);
+	vec2 p = floor((spot - vec2(0.0, scroll)) * 2.0);
+	float beat = floor(clock * 7.0);
+	float swell = texture2D(waves, (p * 0.75 + floor(vec2(beat * 0.5, beat * 0.35)) + 0.5) / 256.0).r;
+	float a = texture2D(waves, (p + floor(vec2(beat * 0.9, -beat * 0.3)) + 0.5) / 256.0).g;
+	float b = texture2D(waves, (p + floor(vec2(-beat * 0.7, beat * 0.45)) + vec2(91.5, 57.5)) / 256.0).g;
+	float area = texture2D(waves, (p * 0.5 + floor(vec2(beat * 0.1, 0.0)) + 0.5) / 256.0).b;
+	float chop = (a + b) * 0.5;
+	float h = swell * 0.42 + chop * 0.36 + area * 0.22;
+	vec3 c = h < 0.36 ? colors[0] : h < 0.56 ? colors[1] : h < 0.70 ? colors[2] : colors[3];
+	if (swell > 0.7 && a > 0.9 && b > 0.72) c = mix(colors[3], colors[4], 0.4);
+	if (swell > 1.0 - foam * 0.12 && a > 0.8 && b > 0.6) c = colors[4];
+	gl_FragColor = vec4(c, 1.0);
+}`;
+
+	function setupSea() {
+		gl = seaCanvas.getContext('webgl', { antialias: false, alpha: false });
+		if (!gl || !img.water) {
+			gl = null;
+			return;
 		}
-		setStatusMode('notice');
-		initializing = false;
+		const shader = (kind, code) => {
+			const s = gl.createShader(kind);
+			gl.shaderSource(s, code);
+			gl.compileShader(s);
+			return s;
+		};
+		glp = gl.createProgram();
+		gl.attachShader(glp, shader(gl.VERTEX_SHADER, SEA_VERTEX));
+		gl.attachShader(glp, shader(gl.FRAGMENT_SHADER, SEA_FRAGMENT));
+		gl.linkProgram(glp);
+		if (!gl.getProgramParameter(glp, gl.LINK_STATUS)) {
+			console.error(gl.getProgramInfoLog(glp));
+			gl = null;
+			return;
+		}
+		gl.useProgram(glp);
+		const buf = gl.createBuffer();
+		gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+		const at = gl.getAttribLocation(glp, 'at');
+		gl.enableVertexAttribArray(at);
+		gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+		const tex = gl.createTexture();
+		gl.bindTexture(gl.TEXTURE_2D, tex);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img.water);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+		const colors = [];
+		for (const hex of cfg.sea.colors) {
+			const v = parseInt(hex, 16);
+			colors.push(((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255);
+		}
+		gl.uniform3fv(gl.getUniformLocation(glp, 'colors'), new Float32Array(colors));
+		gl.uniform1f(gl.getUniformLocation(glp, 'foam'), cfg.sea.foam);
+		gl.uniform1i(gl.getUniformLocation(glp, 'waves'), 0);
 	}
 
+	function drawSea(t) {
+		if (!gl) {
+			return;
+		}
+		gl.viewport(0, 0, seaCanvas.width, seaCanvas.height);
+		const u = (name) => gl.getUniformLocation(glp, name);
+		gl.uniform1f(u('scroll'), mod(cfg.sea.scroll * t, cfg.sea.period * 4));
+		gl.uniform1f(u('clock'), mod(t, cfg.sea.clock_period));
+		gl.uniform2f(u('view'), W, H);
+		gl.uniform1f(u('dpr'), dpr);
+		gl.uniform1f(u('unit'), unit);
+		gl.uniform1f(u('gx'), gx);
+		gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+	}
+
+	// 배마다 화면 자리. 바둑판 한가운데가 화면 폭의 가운데, 높이의 middle 에 온다(src/ui/title_fleet.gd 의 make 와 같은 셈)
+	function place() {
+		return cfg.ships.map((s) => ({ x: VIEW_W / 2 + s.x, y: sizeY * cfg.middle + s.y, length: s.length }));
+	}
+
+	// 물살(src/view/sea.gd 의 drift, churn, _draw 와 같은 셈)
+	function drift(dt) {
+		const run = cfg.sea.scroll * dt;
+		for (const w of wakes) {
+			w.y += run;
+			w.age += dt;
+		}
+		wakes = wakes.filter((w) => w.age < w.life && w.y < sizeY + 20);
+		left -= dt;
+		if (left > 0) {
+			return;
+		}
+		left = cfg.sea.every;
+		const left_edge = -gx / unit - cfg.margin, right_edge = (W - gx) / unit + cfg.margin;
+		for (const c of ships) {
+			if (c.y <= -cfg.margin || c.y >= sizeY + cfg.margin || c.x <= left_edge || c.x >= right_edge) {
+				continue;
+			}
+			const half = c.length * cfg.sea.meter / 2;
+			for (const bow of [true, false]) {
+				wakes.push({ x: c.x, y: c.y + (bow ? -0.9 : 0.94) * half, bow, age: 0, wide: half * 0.22,
+					life: clamp(half / 24, 0.7, 2.4) * (bow ? 1.0 : 1.3), seed: Math.floor(Math.random() * 1000) });
+			}
+		}
+	}
+
+	function drawWakes(t) {
+		const scroll = cfg.sea.scroll * t;
+		const white = '#' + cfg.sea.white, pale = '#' + cfg.sea.pale;
+		for (const w of wakes) {
+			const u = w.age / w.life;
+			const spread = w.bow ? 1 + Math.max(Math.min(w.age * 30, w.wide), w.age * cfg.sea.spread) : w.wide * 0.4 + w.age * cfg.sea.spread * 0.45;
+			let k = w.seed;
+			ctx.globalAlpha = Math.max(0, 0.85 - u * 0.6);
+			for (const side of [-1, 1]) {
+				for (let n = 0; n < 2; n++) {
+					k = (k * 37 + 11) % 1009;
+					if (k % 100 > 92 - u * 70) {
+						continue;
+					}
+					const wander = (k % 13) * 0.13 * (0.6 + u * 2);
+					const away = w.bow ? spread - wander : spread * (k % 11) * 0.1;
+					const size = u < 0.25 && n === 0 ? 1.5 : 1.0;
+					ctx.fillStyle = u < 0.18 + (k % 10) * 0.025 ? white : pale;
+					const x = Math.round((w.x + side * away) * 2) / 2;
+					const y = Math.round((w.y - scroll) * 2) / 2 + scroll;
+					ctx.fillRect(x, y, size, size);
+				}
+			}
+		}
+		ctx.globalAlpha = 1;
+	}
+
+	// 함대 그림 한 장. 그림의 한가운데가 바둑판의 한가운데다
+	function drawShips() {
+		const w = cfg.size[0] / cfg.px, h = cfg.size[1] / cfg.px;
+		ctx.drawImage(img.fleet, VIEW_W / 2 - w / 2, sizeY * cfg.middle - h / 2, w, h);
+	}
+
+	function drawScrim() {
+		const v = parseInt(cfg.sea.colors[0], 16);
+		const rgb = `${(v >> 16) & 255},${(v >> 8) & 255},${v & 255}`;
+		const g = ctx.createLinearGradient(0, 0, 0, sizeY);
+		g.addColorStop(0, `rgba(${rgb},${cfg.scrim.alpha})`);
+		g.addColorStop(cfg.scrim.top, `rgba(${rgb},0)`);
+		g.addColorStop(cfg.scrim.bottom, `rgba(${rgb},0)`);
+		g.addColorStop(1, `rgba(${rgb},${cfg.scrim.alpha})`);
+		ctx.fillStyle = g;
+		ctx.fillRect(-gx / unit, 0, W / unit, sizeY);
+	}
+
+	// 제목과 빛줄기(src/ui/title.gdshader 와 같은 셈)
+	function drawTitle(t) {
+		const pic = img.title;
+		const wide = VIEW_W * cfg.title.wide;
+		const tall = wide * pic.height / pic.width;
+		const x = (VIEW_W - wide) / 2, y = sizeY * cfg.title.top;
+		ctx.drawImage(pic, x, y, wide, tall);
+		const shine = -0.1 + mod(t, cfg.title.cycle) / cfg.title.sweep * 1.6;
+		if (!img.mask || shine < -0.05 || shine > 1.6) {
+			return;
+		}
+		const w = pic.width, h = pic.height;
+		shineCanvas.width = w;
+		shineCanvas.height = h;
+		shineCtx.globalCompositeOperation = 'source-over';
+		for (const [reach, alpha] of [[0.03, 0.35], [0.012, 0.615]]) {
+			shineCtx.fillStyle = `rgba(255,250,230,${alpha})`;
+			for (let row = 0; row < h; row++) {
+				const from = Math.ceil((shine - reach) * w - row * 0.5), to = Math.floor((shine + reach) * w - row * 0.5);
+				if (to >= from) {
+					shineCtx.fillRect(from, row, to - from + 1, 1);
+				}
+			}
+		}
+		shineCtx.globalCompositeOperation = 'destination-in';
+		shineCtx.drawImage(img.mask, 0, 0);
+		ctx.drawImage(shineCanvas, x, y, wide, tall);
+	}
+
+	// 맨 아래의 로딩 막대와 그 위의 글
+	function drawBar(t) {
+		const want = total > 0 ? clamp(got / total, 0, 1) : 0;
+		shown = want < shown ? want : shown + (want - shown) * 0.15;
+		const loaded = total > 0 && got >= total;
+		const m = BAR.margin, y = sizeY - BAR.from_bottom, wide = VIEW_W - m * 2;
+		ctx.fillStyle = INK.edge;
+		ctx.fillRect(m - 1, y - 1, wide + 2, BAR.tall + 2);
+		ctx.fillStyle = INK.track;
+		ctx.fillRect(m, y, wide, BAR.tall);
+		ctx.fillStyle = INK.fill;
+		ctx.fillRect(m, y, wide * shown, BAR.tall);
+		if (!loaded && Math.floor(t * 3) % 2 === 0) {
+			ctx.fillStyle = INK.head;
+			ctx.fillRect(m + wide * shown - 2, y, 2, BAR.tall);
+		}
+		if (!words || !img.words) {
+			return;
+		}
+		// 글자는 화면의 점에 맞춰 정수배로 그린다
+		const k = Math.max(1, Math.round(16 / 12 * unit * dpr));
+		const base = (y - BAR.text_gap) * unit * dpr;
+		ctx.save();
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		const line = words.lines.find((l) => (loaded ? 9 : shown) < l.until) || words.lines[words.lines.length - 1];
+		let x = (gx + m * unit) * dpr;
+		const [lx, ly, lw, lh] = line.rect;
+		ctx.drawImage(img.words, lx, ly, lw, lh, Math.round(x), Math.round(base - lh * k), lw * k, lh * k);
+		x += lw * k;
+		if (line.text.endsWith('중')) {
+			for (let i = 0; i < Math.floor(t * 2.5) % 4; i++) {
+				const [dx, dy, dw, dh] = words.glyphs.ink['.'];
+				ctx.drawImage(img.words, dx, dy, dw, dh, Math.round(x), Math.round(base - dh * k), dw * k, dh * k);
+				x += dw * k;
+			}
+		}
+		const text = Math.round(shown * 100) + '%';
+		let width = 0;
+		for (const ch of text) {
+			width += words.glyphs.gold[ch][2] * k;
+		}
+		x = (gx + (VIEW_W - m) * unit) * dpr - width;
+		for (const ch of text) {
+			const [gxp, gyp, gw, gh] = words.glyphs.gold[ch];
+			ctx.drawImage(img.words, gxp, gyp, gw, gh, Math.round(x), Math.round(base - gh * k), gw * k, gh * k);
+			x += gw * k;
+		}
+		ctx.restore();
+	}
+
+	// 게임처럼 가운데 세로 칸(폭 360, 높이는 화면 비율대로, 9:16 보다 넓은 창에서는 양옆이 검은 띠)에만 그린다
+	function resize() {
+		H = window.innerHeight;
+		W = Math.min(window.innerWidth, H * 9 / 16);
+		dpr = Math.min(window.devicePixelRatio || 1, 3);
+		for (const c of [seaCanvas, cv]) {
+			c.width = Math.round(W * dpr);
+			c.height = Math.round(H * dpr);
+			c.style.left = (window.innerWidth - W) / 2 + 'px';
+			c.style.width = W + 'px';
+		}
+		gx = 0;
+		unit = W / VIEW_W;
+		sizeY = H / unit;
+		if (cfg) {
+			ships = place();
+		}
+	}
+
+	function frame(now) {
+		if (done && !cv.isConnected) {
+			return;
+		}
+		requestAnimationFrame(frame);
+		const t = clock();
+		const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+		last = now;
+		if (!cfg || document.hidden) {
+			return;
+		}
+		drift(dt);
+		drawSea(t);
+		ctx.setTransform(unit * dpr, 0, 0, unit * dpr, gx * dpr, 0);
+		ctx.clearRect(-gx / unit, 0, W / unit, sizeY);
+		ctx.imageSmoothingEnabled = false;
+		drawWakes(t);
+		if (img.fleet) {
+			drawShips();
+		}
+		drawScrim();
+		if (img.title) {
+			drawTitle(t);
+		}
+		drawBar(t);
+	}
+
+	Promise.all([
+		fetch('title.json').then((r) => r.json()),
+		fetch('loader.json').then((r) => r.json()).catch(() => null),
+		picture('fleet.png'), picture('title.png'), picture('title_mask.png'), picture('loader.png'), picture('water.png'),
+	]).then(([c, w, fleet, title, mask, glyphs, water]) => {
+		cfg = c;
+		words = w;
+		Object.assign(img, { fleet, title, mask, words: glyphs, water });
+		resize();
+		setupSea();
+		// 물살이 다 자란 모습으로 시작한다
+		for (let i = 0; i < 60; i++) {
+			drift(0.05);
+		}
+	}).catch((err) => console.error(err));
+	window.addEventListener('resize', resize);
+	resize();
+	requestAnimationFrame(frame);
+
+	function hide() {
+		if (done) {
+			return;
+		}
+		done = true;
+		seaCanvas.classList.add('done');
+		cv.classList.add('done');
+		setTimeout(() => {
+			seaCanvas.remove();
+			cv.remove();
+		}, 600);
+	}
+	window.paReady = hide;
+
+	return {
+		progress(current, all) {
+			got = current;
+			total = all;
+		},
+		started() {
+			started = true;
+			got = total = Math.max(total, 1);
+			// 게임이 시작 화면을 알리지 못해도 오래 가리지 않는다
+			setTimeout(hide, 8000);
+		},
+		fail(message) {
+			failed = true;
+			notice.textContent = message;
+			notice.style.display = 'block';
+		},
+	};
+}());
+
+(function () {
 	const missing = Engine.getMissingFeatures({
 		threads: GODOT_THREADS_ENABLED,
 	});
-
 	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
+		Loader.fail('이 브라우저에서는 게임을 열 수 없습니다.\n' + missing.join('\n'));
+		return;
 	}
+	engine.startGame({
+		'onProgress': function (current, total) {
+			Loader.progress(current, total);
+		},
+	}).then(() => {
+		Loader.started();
+	}, (err) => {
+		console.error(err);
+		Loader.fail(err instanceof Error ? err.message : String(err));
+	});
 }());
 		</script>
 	</body>
