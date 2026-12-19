@@ -1,5 +1,6 @@
 Godot Engine (https://godotengine.org/license), MIT License
 Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+Third-party components in Godot Engine and their licenses: GODOT_COPYRIGHT.txt
 
 Galmuri (https://github.com/quiple/galmuri), SIL Open Font License
 
