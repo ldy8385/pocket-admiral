@@ -80,7 +80,7 @@ body {
 		</canvas>
 
 		<noscript>
-			자바스크립트를 켜야 게임을 할 수 있습니다.
+			자바스크립트를 켜야 게임을 할 수 있습니다. Please turn on JavaScript to play.
 		</noscript>
 
 		<canvas id="sea"></canvas>
@@ -89,9 +89,21 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15260492,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15519340,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
+// 화면의 말: 게임 설정에서 고른 말(src/lang.gd 가 적어 둔다), 없으면 브라우저의 말
+const LANG = (function () {
+	try {
+		const kept = localStorage.getItem('pa_lang');
+		if (kept) {
+			return kept;
+		}
+	} catch (err) {
+		// 저장소를 못 쓰는 브라우저
+	}
+	return (navigator.language || 'en').split('-')[0];
+}());
 
 // 로딩 화면. 시작 화면(src/ui/start_page.gd, src/ui/title_fleet.gd)과 같은 바다, 같은 함대, 같은 제목을 같은 자리에 그린다.
 // 자리 값과 바다 색은 title.json(tools/dev/title_ships.gd 가 게임의 상수에서 옮겨 적는다), 글자는 loader.json(art/logo.py).
@@ -361,12 +373,13 @@ void main() {
 		const base = (y - BAR.text_gap) * unit * dpr;
 		ctx.save();
 		ctx.setTransform(1, 0, 0, 1, 0, 0);
-		const line = words.lines.find((l) => (loaded ? 9 : shown) < l.until) || words.lines[words.lines.length - 1];
+		const lines = words.lines[LANG] || words.lines.en;
+		const line = lines.find((l) => (loaded ? 9 : shown) < l.until) || lines[lines.length - 1];
 		let x = (gx + m * unit) * dpr;
 		const [lx, ly, lw, lh] = line.rect;
 		ctx.drawImage(img.words, lx, ly, lw, lh, Math.round(x), Math.round(base - lh * k), lw * k, lh * k);
 		x += lw * k;
-		if (line.text.endsWith('중')) {
+		if (line.dots) {
 			for (let i = 0; i < Math.floor(t * 2.5) % 4; i++) {
 				const [dx, dy, dw, dh] = words.glyphs.ink['.'];
 				ctx.drawImage(img.words, dx, dy, dw, dh, Math.round(x), Math.round(base - dh * k), dw * k, dh * k);
@@ -440,6 +453,7 @@ void main() {
 	]).then(([c, w, fleet, title, mask, glyphs, water]) => {
 		cfg = c;
 		words = w;
+		document.documentElement.lang = w && w.lines[LANG] ? LANG : 'en';
 		Object.assign(img, { fleet, title, mask, words: glyphs, water });
 		resize();
 		setupSea();
@@ -490,7 +504,7 @@ void main() {
 		threads: GODOT_THREADS_ENABLED,
 	});
 	if (missing.length !== 0) {
-		Loader.fail('이 브라우저에서는 게임을 열 수 없습니다.\n' + missing.join('\n'));
+		Loader.fail((LANG === 'ko' ? '이 브라우저에서는 게임을 열 수 없습니다.\n' : 'This browser cannot run the game.\n') + missing.join('\n'));
 		return;
 	}
 	engine.startGame({
