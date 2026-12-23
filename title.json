@@ -29,8 +29,8 @@
 	},
 	"ships": [
 		{
-			"id": "ssgn_oscar",
-			"length": 154.0,
+			"id": "iwojima",
+			"length": 183.0,
 			"x": -360.0,
 			"y": -840.0
 		},
@@ -41,20 +41,20 @@
 			"y": -840.0
 		},
 		{
-			"id": "ssbn_typhoon",
-			"length": 173.1,
+			"id": "spruance",
+			"length": 171.7,
 			"x": 120.0,
 			"y": -840.0
 		},
 		{
-			"id": "forrestal",
-			"length": 325.2,
+			"id": "nagato",
+			"length": 224.9,
 			"x": 360.0,
 			"y": -840.0
 		},
 		{
-			"id": "akizuki",
-			"length": 134.2,
+			"id": "baltimore",
+			"length": 205.3,
 			"x": -480.0,
 			"y": -720.0
 		},
@@ -65,8 +65,8 @@
 			"y": -720.0
 		},
 		{
-			"id": "ticonderoga",
-			"length": 172.8,
+			"id": "jeongjo",
+			"length": 170.0,
 			"x": 0.0,
 			"y": -720.0
 		},
@@ -77,20 +77,20 @@
 			"y": -720.0
 		},
 		{
-			"id": "chicago",
-			"length": 205.7,
+			"id": "kagero",
+			"length": 118.5,
 			"x": 480.0,
 			"y": -720.0
 		},
 		{
-			"id": "midway45",
-			"length": 295.0,
+			"id": "ncarolina",
+			"length": 222.1,
 			"x": -360.0,
 			"y": -600.0
 		},
 		{
-			"id": "ssbn_borei",
-			"length": 170.0,
+			"id": "udaloy",
+			"length": 163.5,
 			"x": -120.0,
 			"y": -600.0
 		},
@@ -101,26 +101,26 @@
 			"y": -600.0
 		},
 		{
-			"id": "fletcher",
-			"length": 114.8,
+			"id": "condottieri",
+			"length": 182.2,
 			"x": 360.0,
 			"y": -600.0
 		},
 		{
-			"id": "hiryu",
-			"length": 227.4,
+			"id": "midway",
+			"length": 305.1,
 			"x": 600.0,
 			"y": -600.0
 		},
 		{
-			"id": "kennedy",
-			"length": 320.6,
+			"id": "fuso",
+			"length": 212.8,
 			"x": -480.0,
 			"y": -480.0
 		},
 		{
-			"id": "jeongjo",
-			"length": 170.0,
+			"id": "sandiego",
+			"length": 165.1,
 			"x": -240.0,
 			"y": -480.0
 		},
@@ -131,26 +131,26 @@
 			"y": -480.0
 		},
 		{
-			"id": "kagero",
-			"length": 118.5,
+			"id": "fletcher",
+			"length": 114.8,
 			"x": 240.0,
 			"y": -480.0
 		},
 		{
-			"id": "hyuga",
-			"length": 215.8,
+			"id": "kennedy",
+			"length": 320.6,
 			"x": 480.0,
 			"y": -480.0
 		},
 		{
-			"id": "zuikaku",
-			"length": 257.5,
+			"id": "kuznetsov",
+			"length": 305.0,
 			"x": -600.0,
 			"y": -360.0
 		},
 		{
-			"id": "arleigh",
-			"length": 153.9,
+			"id": "ssbn_ohio",
+			"length": 170.7,
 			"x": -360.0,
 			"y": -360.0
 		},
@@ -161,26 +161,26 @@
 			"y": -360.0
 		},
 		{
-			"id": "spruance",
-			"length": 171.7,
+			"id": "ssbn_borei",
+			"length": 170.0,
 			"x": 120.0,
 			"y": -360.0
 		},
 		{
-			"id": "eugen",
-			"length": 212.5,
+			"id": "chicago",
+			"length": 205.7,
 			"x": 360.0,
-			"y": -360.0
-		},
-		{
-			"id": "ssbn_ohio",
-			"length": 170.7,
-			"x": 600.0,
 			"y": -360.0
 		},
 		{
 			"id": "z23",
 			"length": 127.0,
+			"x": 600.0,
+			"y": -360.0
+		},
+		{
+			"id": "moskva",
+			"length": 186.4,
 			"x": -480.0,
 			"y": -240.0
 		},
@@ -203,14 +203,14 @@
 			"y": -240.0
 		},
 		{
-			"id": "baltimore",
-			"length": 205.3,
+			"id": "ssbn_washington",
+			"length": 116.3,
 			"x": 480.0,
 			"y": -240.0
 		},
 		{
-			"id": "ssbn_vanguard",
-			"length": 149.9,
+			"id": "akizuki",
+			"length": 134.2,
 			"x": -600.0,
 			"y": -120.0
 		},
@@ -221,8 +221,8 @@
 			"y": -120.0
 		},
 		{
-			"id": "ssbn_delta3",
-			"length": 155.0,
+			"id": "yisunsin",
+			"length": 150.0,
 			"x": -120.0,
 			"y": -120.0
 		},
@@ -233,26 +233,26 @@
 			"y": -120.0
 		},
 		{
-			"id": "osumi",
-			"length": 178.0,
+			"id": "ticonderoga",
+			"length": 172.8,
 			"x": 360.0,
 			"y": -120.0
 		},
 		{
-			"id": "akagi",
-			"length": 260.7,
+			"id": "lexington",
+			"length": 266.5,
 			"x": 600.0,
 			"y": -120.0
 		},
 		{
-			"id": "essex",
-			"length": 265.8,
+			"id": "kongo",
+			"length": 222.0,
 			"x": -480.0,
 			"y": 0.0
 		},
 		{
-			"id": "iwojima",
-			"length": 183.0,
+			"id": "ssbn_typhoon",
+			"length": 173.1,
 			"x": -240.0,
 			"y": 0.0
 		},
@@ -263,20 +263,20 @@
 			"y": 0.0
 		},
 		{
-			"id": "ssbn_washington",
-			"length": 116.3,
+			"id": "ssn_688",
+			"length": 110.3,
 			"x": 240.0,
 			"y": 0.0
 		},
 		{
-			"id": "fuso",
-			"length": 212.8,
+			"id": "essex",
+			"length": 265.8,
 			"x": 480.0,
 			"y": 0.0
 		},
 		{
-			"id": "kuznetsov",
-			"length": 305.0,
+			"id": "akagi",
+			"length": 260.7,
 			"x": -600.0,
 			"y": 120.0
 		},
@@ -293,8 +293,8 @@
 			"y": 120.0
 		},
 		{
-			"id": "rogov",
-			"length": 157.5,
+			"id": "ssgn_oscar",
+			"length": 154.0,
 			"x": 120.0,
 			"y": 120.0
 		},
@@ -305,14 +305,14 @@
 			"y": 120.0
 		},
 		{
-			"id": "gwanggaeto",
-			"length": 135.5,
+			"id": "rogov",
+			"length": 157.5,
 			"x": 600.0,
 			"y": 120.0
 		},
 		{
-			"id": "ssn_akula",
-			"length": 110.3,
+			"id": "dokdo",
+			"length": 199.0,
 			"x": -480.0,
 			"y": 240.0
 		},
@@ -335,14 +335,14 @@
 			"y": 240.0
 		},
 		{
-			"id": "moskva",
-			"length": 186.4,
+			"id": "ssn_seawolf",
+			"length": 107.6,
 			"x": 480.0,
 			"y": 240.0
 		},
 		{
-			"id": "yisunsin",
-			"length": 150.0,
+			"id": "sejong",
+			"length": 166.0,
 			"x": -600.0,
 			"y": 360.0
 		},
@@ -353,8 +353,8 @@
 			"y": 360.0
 		},
 		{
-			"id": "sovremenny",
-			"length": 156.4,
+			"id": "arleigh",
+			"length": 153.9,
 			"x": -120.0,
 			"y": 360.0
 		},
@@ -365,26 +365,26 @@
 			"y": 360.0
 		},
 		{
-			"id": "condottieri",
-			"length": 182.2,
+			"id": "gwanggaeto",
+			"length": 135.5,
 			"x": 360.0,
 			"y": 360.0
 		},
 		{
-			"id": "midway",
-			"length": 305.1,
+			"id": "zuikaku",
+			"length": 257.5,
 			"x": 600.0,
 			"y": 360.0
 		},
 		{
-			"id": "kittyhawk",
-			"length": 325.8,
+			"id": "hyuga",
+			"length": 215.8,
 			"x": -480.0,
 			"y": 480.0
 		},
 		{
-			"id": "ss_jangbogo",
-			"length": 55.9,
+			"id": "osumi",
+			"length": 178.0,
 			"x": -240.0,
 			"y": 480.0
 		},
@@ -395,16 +395,22 @@
 			"y": 480.0
 		},
 		{
-			"id": "udaloy",
-			"length": 163.5,
+			"id": "ss_jangbogo",
+			"length": 55.9,
 			"x": 240.0,
 			"y": 480.0
 		},
 		{
-			"id": "nagato",
-			"length": 224.9,
+			"id": "kittyhawk",
+			"length": 325.8,
 			"x": 480.0,
 			"y": 480.0
+		},
+		{
+			"id": "hiryu",
+			"length": 227.4,
+			"x": -600.0,
+			"y": 600.0
 		},
 		{
 			"id": "ss_kss3",
@@ -419,75 +425,75 @@
 			"y": 600.0
 		},
 		{
-			"id": "nagara",
-			"length": 162.2,
+			"id": "ssbn_delta3",
+			"length": 155.0,
 			"x": 120.0,
 			"y": 600.0
 		},
 		{
-			"id": "kongo",
-			"length": 222.0,
+			"id": "midway45",
+			"length": 295.0,
 			"x": 360.0,
 			"y": 600.0
 		},
 		{
-			"id": "ssn_688",
-			"length": 110.3,
+			"id": "atago",
+			"length": 203.8,
 			"x": -480.0,
+			"y": 720.0
+		},
+		{
+			"id": "longbeach",
+			"length": 219.8,
+			"x": -240.0,
+			"y": 720.0
+		},
+		{
+			"id": "sovremenny",
+			"length": 156.4,
+			"x": 0.0,
 			"y": 720.0
 		},
 		{
 			"id": "enterprise",
 			"length": 342.3,
-			"x": -240.0,
-			"y": 720.0
-		},
-		{
-			"id": "sandiego",
-			"length": 165.1,
-			"x": 0.0,
-			"y": 720.0
-		},
-		{
-			"id": "ncarolina",
-			"length": 222.1,
 			"x": 240.0,
 			"y": 720.0
 		},
 		{
-			"id": "dokdo",
-			"length": 199.0,
+			"id": "ssn_akula",
+			"length": 110.3,
 			"x": 480.0,
 			"y": 720.0
 		},
 		{
-			"id": "lexington",
-			"length": 266.5,
+			"id": "forrestal",
+			"length": 325.2,
 			"x": -360.0,
 			"y": 840.0
 		},
 		{
-			"id": "sejong",
-			"length": 166.0,
+			"id": "nagara",
+			"length": 162.2,
 			"x": -120.0,
 			"y": 840.0
 		},
 		{
-			"id": "longbeach",
-			"length": 219.8,
+			"id": "eugen",
+			"length": 212.5,
 			"x": 120.0,
 			"y": 840.0
 		},
 		{
-			"id": "atago",
-			"length": 203.8,
+			"id": "ssbn_vanguard",
+			"length": 149.9,
 			"x": 360.0,
 			"y": 840.0
 		}
 	],
 	"size": [
 		2526,
-		3876
+		3840
 	],
 	"title": {
 		"cycle": 4.5,
