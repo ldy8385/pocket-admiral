@@ -89,7 +89,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22268420,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22622336,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // 다른 탭이나 홈으로 나가면 게임은 멈추지만, 음악은 브라우저가 되풀이해 틀고 있어 계속 나온다.
 // 화면이 가려지면 소리도 멈추고 돌아오면 멈춘 곳부터 잇는다. 엔진이 소리 장치를 밖에 내주지 않아서, 만들 때 붙잡아 둔다.
@@ -140,7 +140,7 @@ const LANG = (function () {
 
 // 로딩 화면. 시작 화면(src/ui/start_page.gd, src/ui/title_fleet.gd)과 같은 바다, 같은 함대, 같은 제목을 같은 자리에 그린다.
 // 자리 값과 바다 색은 title.json(tools/dev/title_ships.gd 가 게임의 상수에서 옮겨 적는다), 글자는 loader.json(art/logo.py).
-// 게임의 시작 화면이 그려지면 window.paReady() 로 걷히고, 시작 화면은 window.paClock() 으로 바다의 시각을 이어받는다.
+// 게임의 시작 화면이 그려지면 window.paReady() 로 걷히고, 시작 화면은 window.paClock() 으로 바다의 시각을, window.paSpot() 으로 함대 그림의 자리를 이어받는다.
 const Loader = (function () {
 	const VIEW_W = 360;
 	// 이보다 짧은 창에서는 가운데에만 그린다(src/main.gd 의 LEAST)
@@ -150,6 +150,9 @@ const Loader = (function () {
 	const T0 = performance.now();
 	const clock = () => (performance.now() - T0) / 1000;
 	window.paClock = clock;
+	// 이번에 보일 함대 그림의 자리: [cfg.views 의 몇 번째, 그 안에서 위(0)와 아래(1) 사이의 어디]
+	let spot = null;
+	window.paSpot = () => JSON.stringify(spot || []);
 
 	const seaCanvas = document.getElementById('sea');
 	const cv = document.getElementById('loader');
@@ -277,9 +280,23 @@ void main() {
 		gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 	}
 
-	// 배마다 화면 자리. 바둑판 한가운데가 화면 폭의 가운데, 높이의 middle 에 온다(src/ui/title_fleet.gd 의 make 와 같은 셈)
+	// 화면이 다 들어가는 줄 가운데 하나를 무작위로 고른다(src/ui/title_fleet.gd 의 pick 과 같은 셈)
+	function pick() {
+		const fit = cfg.views.map((v, i) => i).filter((i) => cfg.views[i][2] - cfg.views[i][1] >= sizeY);
+		return fit.length ? [fit[Math.floor(Math.random() * fit.length)], Math.random()] : [cfg.views.findIndex((v) => v[0] === 0), 0.5];
+	}
+
+	// 바둑판 한가운데의 화면 자리(src/ui/title_fleet.gd 의 center, make 와 같은 셈)
+	function origin() {
+		const [x, top, bottom] = cfg.views[spot[0]];
+		const low = top + sizeY * cfg.middle, high = bottom - sizeY * (1 - cfg.middle);
+		return { x: VIEW_W / 2 - x, y: sizeY * cfg.middle - (low + (high - low) * spot[1]) };
+	}
+
+	// 배마다 화면 자리
 	function place() {
-		return cfg.ships.map((s) => ({ x: VIEW_W / 2 + s.x, y: sizeY * cfg.middle + s.y, length: s.length }));
+		const o = origin();
+		return cfg.ships.map((s) => ({ x: o.x + s.x, y: o.y + s.y, length: s.length }));
 	}
 
 	// 물살(src/view/sea.gd 의 drift, churn, _draw 와 같은 셈)
@@ -338,7 +355,8 @@ void main() {
 	// 함대 그림 한 장. 그림의 한가운데가 바둑판의 한가운데다
 	function drawShips() {
 		const w = cfg.size[0] / cfg.px, h = cfg.size[1] / cfg.px;
-		ctx.drawImage(img.fleet, VIEW_W / 2 - w / 2, sizeY * cfg.middle - h / 2, w, h);
+		const o = origin();
+		ctx.drawImage(img.fleet, o.x - w / 2, o.y - h / 2, w, h);
 	}
 
 	function drawScrim() {
@@ -448,6 +466,7 @@ void main() {
 		unit = W / VIEW_W;
 		sizeY = H / unit;
 		if (cfg) {
+			spot = spot || pick();
 			ships = place();
 		}
 	}
