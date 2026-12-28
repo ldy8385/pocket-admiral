@@ -4,6 +4,7 @@
 	"middle": 0.5,
 	"picture": "fleet.png",
 	"px": 2,
+	"reach": 240.0,
 	"scrim": {
 		"alpha": 0.9,
 		"bottom": 0.76,
