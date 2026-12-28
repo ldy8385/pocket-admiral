@@ -10,487 +10,612 @@
 		"top": 0.32
 	},
 	"sea": {
-		"clock_period": 731.428571428571,
-		"colors": [
-			"0f2d4b",
-			"123554",
-			"163f63",
-			"1c4c74",
-			"5c9ab6"
-		],
+		"blunt": 6.4,
+		"bow": 3.7,
+		"calm": 0.0275,
+		"deep": "0f2d4b",
 		"every": 0.05,
-		"foam": 0.15,
+		"foam": "5c9ab6",
+		"glint": 0.35,
+		"layers": [
+			[
+				1130.0,
+				0.0011,
+				0.0007
+			],
+			[
+				610.0,
+				-0.0016,
+				-0.0024
+			],
+			[
+				256.0,
+				0.011,
+				0.019
+			],
+			[
+				171.0,
+				-0.013,
+				0.012
+			],
+			[
+				463.0,
+				0.006,
+				0.012
+			],
+			[
+				390.0,
+				0.009,
+				0.015
+			],
+			[
+				83.0,
+				0.05,
+				-0.03
+			],
+			[
+				97.0,
+				-0.04,
+				-0.035
+			]
+		],
 		"meter": 0.75,
 		"pale": "8fbccb",
-		"period": 128.0,
 		"scroll": 30.0,
-		"spread": 8.5,
+		"stern": 3.8,
+		"tones": [
+			"113251",
+			"133757",
+			"153d60",
+			"19456b",
+			"225074",
+			"2d5d7f"
+		],
+		"turned": 1,
 		"white": "d9ecef"
 	},
 	"ships": [
 		{
+			"beam": 20.4,
 			"id": "arleigh",
 			"length": 153.9,
 			"x": -360.0,
 			"y": -840.0
 		},
 		{
+			"beam": 36.0,
 			"id": "tirpitz",
 			"length": 250.5,
 			"x": -120.0,
 			"y": -840.0
 		},
 		{
+			"beam": 16.6,
 			"id": "condottieri",
 			"length": 182.2,
 			"x": 120.0,
 			"y": -840.0
 		},
 		{
+			"beam": 39.4,
 			"id": "forrestal",
 			"length": 325.2,
 			"x": 360.0,
 			"y": -840.0
 		},
 		{
+			"beam": 12.0,
 			"id": "z23",
 			"length": 127.0,
 			"x": -480.0,
 			"y": -720.0
 		},
 		{
+			"beam": 36.2,
 			"id": "zeppelin",
 			"length": 262.5,
 			"x": -240.0,
 			"y": -720.0
 		},
 		{
+			"beam": 23.3,
 			"id": "ssbn_typhoon",
 			"length": 173.1,
 			"x": 0.0,
 			"y": -720.0
 		},
 		{
+			"beam": 38.9,
 			"id": "yamato",
 			"length": 263.0,
 			"x": 240.0,
 			"y": -720.0
 		},
 		{
+			"beam": 21.6,
 			"id": "chicago",
 			"length": 205.7,
 			"x": 480.0,
 			"y": -720.0
 		},
 		{
+			"beam": 12.8,
 			"id": "ssbn_vanguard",
 			"length": 149.9,
 			"x": -600.0,
 			"y": -600.0
 		},
 		{
+			"beam": 34.4,
 			"id": "midway45",
 			"length": 295.0,
 			"x": -360.0,
 			"y": -600.0
 		},
 		{
+			"beam": 25.8,
 			"id": "osumi",
 			"length": 178.0,
 			"x": -120.0,
 			"y": -600.0
 		},
 		{
+			"beam": 28.5,
 			"id": "kirov",
 			"length": 252.0,
 			"x": 120.0,
 			"y": -600.0
 		},
 		{
+			"beam": 10.1,
 			"id": "ssn_688",
 			"length": 110.3,
 			"x": 360.0,
 			"y": -600.0
 		},
 		{
+			"beam": 41.5,
 			"id": "midway",
 			"length": 305.1,
 			"x": 600.0,
 			"y": -600.0
 		},
 		{
+			"beam": 39.6,
 			"id": "kennedy",
 			"length": 320.6,
 			"x": -480.0,
 			"y": -480.0
 		},
 		{
+			"beam": 12.8,
 			"id": "ssbn_ohio",
 			"length": 170.7,
 			"x": -240.0,
 			"y": -480.0
 		},
 		{
+			"beam": 32.3,
 			"id": "wasp",
 			"length": 257.3,
 			"x": 0.0,
 			"y": -480.0
 		},
 		{
+			"beam": 10.1,
 			"id": "ssbn_washington",
 			"length": 116.3,
 			"x": 240.0,
 			"y": -480.0
 		},
 		{
+			"beam": 33.1,
 			"id": "fuso",
 			"length": 212.8,
 			"x": 480.0,
 			"y": -480.0
 		},
 		{
+			"beam": 35.0,
 			"id": "kuznetsov",
 			"length": 305.0,
 			"x": -600.0,
 			"y": -360.0
 		},
 		{
+			"beam": 17.4,
 			"id": "yisunsin",
 			"length": 150.0,
 			"x": -360.0,
 			"y": -360.0
 		},
 		{
+			"beam": 28.5,
 			"id": "velikiy",
 			"length": 252.0,
 			"x": -120.0,
 			"y": -360.0
 		},
 		{
+			"beam": 16.8,
 			"id": "ticonderoga",
 			"length": 172.8,
 			"x": 120.0,
 			"y": -360.0
 		},
 		{
+			"beam": 21.7,
 			"id": "eugen",
 			"length": 212.5,
 			"x": 360.0,
 			"y": -360.0
 		},
 		{
+			"beam": 11.6,
 			"id": "akizuki",
 			"length": 134.2,
 			"x": 600.0,
 			"y": -360.0
 		},
 		{
+			"beam": 10.8,
 			"id": "kagero",
 			"length": 118.5,
 			"x": -480.0,
 			"y": -240.0
 		},
 		{
+			"beam": 27.8,
 			"id": "guam",
 			"length": 246.4,
 			"x": -240.0,
 			"y": -240.0
 		},
 		{
+			"beam": 6.3,
 			"id": "ss_209",
 			"length": 55.9,
 			"x": 0.0,
 			"y": -240.0
 		},
 		{
+			"beam": 40.0,
 			"id": "ulyanovsk",
 			"length": 321.2,
 			"x": 240.0,
 			"y": -240.0
 		},
 		{
+			"beam": 31.0,
 			"id": "dokdo",
 			"length": 199.0,
 			"x": 480.0,
 			"y": -240.0
 		},
 		{
+			"beam": 14.2,
 			"id": "gwanggaeto",
 			"length": 135.5,
 			"x": -600.0,
 			"y": -120.0
 		},
 		{
+			"beam": 32.5,
 			"id": "tarawa",
 			"length": 254.2,
 			"x": -360.0,
 			"y": -120.0
 		},
 		{
+			"beam": 18.2,
 			"id": "ssgn_oscar",
 			"length": 154.0,
 			"x": -120.0,
 			"y": -120.0
 		},
 		{
+			"beam": 32.3,
 			"id": "america",
 			"length": 257.3,
 			"x": 120.0,
 			"y": -120.0
 		},
 		{
+			"beam": 16.2,
 			"id": "sandiego",
 			"length": 165.1,
 			"x": 360.0,
 			"y": -120.0
 		},
 		{
+			"beam": 31.3,
 			"id": "akagi",
 			"length": 260.7,
 			"x": 600.0,
 			"y": -120.0
 		},
 		{
+			"beam": 28.3,
 			"id": "essex",
 			"length": 265.8,
 			"x": -480.0,
 			"y": 0.0
 		},
 		{
+			"beam": 25.6,
 			"id": "iwojima",
 			"length": 183.0,
 			"x": -240.0,
 			"y": 0.0
 		},
 		{
+			"beam": 40.8,
 			"id": "ford",
 			"length": 337.0,
 			"x": 0.0,
 			"y": 0.0
 		},
 		{
+			"beam": 12.0,
 			"id": "fletcher",
 			"length": 114.8,
 			"x": 240.0,
 			"y": 0.0
 		},
 		{
+			"beam": 31.0,
 			"id": "kongo",
 			"length": 222.0,
 			"x": 480.0,
 			"y": 0.0
 		},
 		{
+			"beam": 32.1,
 			"id": "lexington",
 			"length": 266.5,
 			"x": -600.0,
 			"y": 120.0
 		},
 		{
+			"beam": 6.2,
 			"id": "ss_7c",
 			"length": 67.2,
 			"x": -360.0,
 			"y": 120.0
 		},
 		{
+			"beam": 36.9,
 			"id": "montana",
 			"length": 280.8,
 			"x": -120.0,
 			"y": 120.0
 		},
 		{
+			"beam": 17.3,
 			"id": "sovremenny",
 			"length": 156.4,
 			"x": 120.0,
 			"y": 120.0
 		},
 		{
+			"beam": 33.0,
 			"id": "iowa",
 			"length": 270.4,
 			"x": 360.0,
 			"y": 120.0
 		},
 		{
+			"beam": 16.8,
 			"id": "spruance",
 			"length": 171.7,
 			"x": 600.0,
 			"y": 120.0
 		},
 		{
+			"beam": 12.2,
 			"id": "ssn_seawolf",
 			"length": 107.6,
 			"x": -480.0,
 			"y": 240.0
 		},
 		{
+			"beam": 38.0,
 			"id": "izumo",
 			"length": 248.0,
 			"x": -240.0,
 			"y": 240.0
 		},
 		{
+			"beam": 6.5,
 			"id": "ss_adua",
 			"length": 60.2,
 			"x": 0.0,
 			"y": 240.0
 		},
 		{
+			"beam": 33.0,
 			"id": "missouri",
 			"length": 270.4,
 			"x": 240.0,
 			"y": 240.0
 		},
 		{
+			"beam": 20.7,
 			"id": "atago",
 			"length": 203.8,
 			"x": 480.0,
 			"y": 240.0
 		},
 		{
+			"beam": 13.5,
 			"id": "ssbn_borei",
 			"length": 170.0,
 			"x": -600.0,
 			"y": 360.0
 		},
 		{
+			"beam": 40.8,
 			"id": "nimitz",
 			"length": 332.8,
 			"x": -360.0,
 			"y": 360.0
 		},
 		{
+			"beam": 11.7,
 			"id": "ssbn_delta3",
 			"length": 155.0,
 			"x": -120.0,
 			"y": 360.0
 		},
 		{
+			"beam": 32.6,
 			"id": "kiev",
 			"length": 273.1,
 			"x": 120.0,
 			"y": 360.0
 		},
 		{
+			"beam": 21.4,
 			"id": "sejong",
 			"length": 166.0,
 			"x": 360.0,
 			"y": 360.0
 		},
 		{
+			"beam": 29.0,
 			"id": "zuikaku",
 			"length": 257.5,
 			"x": 600.0,
 			"y": 360.0
 		},
 		{
+			"beam": 39.6,
 			"id": "kittyhawk",
 			"length": 325.8,
 			"x": -480.0,
 			"y": 480.0
 		},
 		{
+			"beam": 6.3,
 			"id": "ss_jangbogo",
 			"length": 55.9,
 			"x": -240.0,
 			"y": 480.0
 		},
 		{
+			"beam": 33.0,
 			"id": "iowa45",
 			"length": 270.4,
 			"x": 0.0,
 			"y": 480.0
 		},
 		{
+			"beam": 14.2,
 			"id": "nagara",
 			"length": 162.2,
 			"x": 240.0,
 			"y": 480.0
 		},
 		{
+			"beam": 33.8,
 			"id": "hyuga",
 			"length": 215.8,
 			"x": 480.0,
 			"y": 480.0
 		},
 		{
+			"beam": 22.3,
 			"id": "hiryu",
 			"length": 227.4,
 			"x": -600.0,
 			"y": 600.0
 		},
 		{
+			"beam": 9.6,
 			"id": "ss_kss3",
 			"length": 83.5,
 			"x": -360.0,
 			"y": 600.0
 		},
 		{
+			"beam": 36.3,
 			"id": "shinano",
 			"length": 265.8,
 			"x": -120.0,
 			"y": 600.0
 		},
 		{
+			"beam": 23.8,
 			"id": "rogov",
 			"length": 157.5,
 			"x": 120.0,
 			"y": 600.0
 		},
 		{
+			"beam": 33.0,
 			"id": "ncarolina",
 			"length": 222.1,
 			"x": 360.0,
 			"y": 600.0
 		},
 		{
+			"beam": 13.6,
 			"id": "ssn_akula",
 			"length": 110.3,
 			"x": -480.0,
 			"y": 720.0
 		},
 		{
+			"beam": 40.5,
 			"id": "enterprise",
 			"length": 342.3,
 			"x": -240.0,
 			"y": 720.0
 		},
 		{
+			"beam": 19.3,
 			"id": "udaloy",
 			"length": 163.5,
 			"x": 0.0,
 			"y": 720.0
 		},
 		{
+			"beam": 36.0,
 			"id": "bismarck",
 			"length": 250.5,
 			"x": 240.0,
 			"y": 720.0
 		},
 		{
+			"beam": 21.6,
 			"id": "baltimore",
 			"length": 205.3,
 			"x": 480.0,
 			"y": 720.0
 		},
 		{
+			"beam": 34.6,
 			"id": "nagato",
 			"length": 224.9,
 			"x": -360.0,
 			"y": 840.0
 		},
 		{
+			"beam": 21.4,
 			"id": "jeongjo",
 			"length": 170.0,
 			"x": -120.0,
 			"y": 840.0
 		},
 		{
+			"beam": 22.3,
 			"id": "longbeach",
 			"length": 219.8,
 			"x": 120.0,
 			"y": 840.0
 		},
 		{
+			"beam": 20.8,
 			"id": "moskva",
 			"length": 186.4,
 			"x": 360.0,
